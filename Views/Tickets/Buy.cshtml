@@ -1,0 +1,32 @@
+@model CinemaTicketApp.Models.Ticket
+
+@{
+    ViewData["Title"] = "Bilet Satın Al";
+}
+
+<h2>Bilet Satın Al</h2>
+
+<div>
+    <h4>Film Bilgisi</h4>
+    <p><strong>Başlık:</strong> @Model.Movie?.Title</p>
+    <p><strong>Açıklama:</strong> @Model.Movie?.Description</p>
+    <p><strong>Süre:</strong> @Model.Movie?.Duration dakika</p>
+</div>
+
+<form asp-action="Buy" method="post">
+    <input type="hidden" name="MovieId" value="@Model.MovieId" />
+
+    <div class="form-group">
+        <label>Ad Soyad</label>
+        <input type="text" name="BuyerName" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Koltuk Numarası</label>
+        <input type="text" name="SeatNumber" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Satın Al</button>
+</form>
+
+<a href="/Movies" class="btn btn-secondary mt-2">Geri Dön</a>

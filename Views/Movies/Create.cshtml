@@ -1,0 +1,25 @@
+@model CinemaTicketApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Yeni Film Ekle";
+}
+
+<h2>Yeni Film Ekle</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Başlık</label>
+        <input type="text" name="Title" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Açıklama</label>
+        <textarea name="Description" class="form-control"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Süre (dakika)</label>
+        <input type="number" name="Duration" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
+
+<a class="btn btn-secondary mt-2" href="/Movies">Geri Dön</a>

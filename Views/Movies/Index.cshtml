@@ -1,0 +1,35 @@
+@model List<CinemaTicketApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Filmler";
+}
+
+<h2>Filmler</h2>
+
+<a class="btn btn-primary mb-2" href="/Movies/Create">Yeni Film Ekle</a>
+<a class="btn btn-outline-secondary mb-2" href="/Tickets">Satılan Biletler</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Başlık</th>
+            <th>Açıklama</th>
+            <th>Süre (dk)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var movie in Model)
+    {
+        <tr>
+            <td>@movie.Title</td>
+            <td>@movie.Description</td>
+            <td>@movie.Duration</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="/Movies/Details/@movie.Id">Detaylar</a>
+                <a class="btn btn-success btn-sm" href="/Tickets/Buy?movieId=@movie.Id">Bilet Al</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

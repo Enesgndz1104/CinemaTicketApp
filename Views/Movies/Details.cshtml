@@ -1,0 +1,13 @@
+@model CinemaTicketApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Film Detayları";
+}
+
+<h2>@Model.Title</h2>
+
+<p><strong>Açıklama:</strong> @Model.Description</p>
+<p><strong>Süre:</strong> @Model.Duration dakika</p>
+
+<a class="btn btn-secondary" href="/Movies">Geri Dön</a>
+<a class="btn btn-success" href="/Tickets/Buy?movieId=@Model.Id">Bilet Al</a>
